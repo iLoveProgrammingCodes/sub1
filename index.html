@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submodulo 1</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        vercel: {
+                            black: '#000000',
+                            dark: '#111111',
+                            gray: '#888888',
+                            light: '#EAEAEA',
+                            white: '#FFFFFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="antialiased selection:bg-white/30 selection:text-white">
+
+    <div class="fixed inset-0 z-[-1] bg-grid pointer-events-none"></div>
+    <div class="fixed inset-0 z-[-1] bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-[rgba(255,255,255,0.03)] via-transparent to-transparent pointer-events-none"></div>
+
+    <nav class="fixed w-full z-50 nav-blur transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <div class="w-8 h-8 rounded border border-white/20 flex items-center justify-center bg-vercel-dark hover:border-white/40 transition-colors">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                    </div>
+                    <span class="text-xl font-semibold tracking-tight text-white">Submodulo 1</span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 text-sm font-medium text-vercel-gray">
+                    <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                    <a href="#historia" class="hover:text-white transition-colors">Historia</a>
+                    <a href="#comparacion" class="hover:text-white transition-colors">Comparación</a>
+                    <a href="#motores" class="hover:text-white transition-colors">Motores</a>
+                    <a href="#playground" class="hover:text-white transition-colors">Playground</a>
+                </div>
+
+                <div class="hidden md:block">
+                    <a href="#comparacion" class="btn-primary px-4 py-2 rounded-md text-sm font-medium">Ver Análisis</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-20 fade-up">
+        <div class="relative z-10 max-w-4xl mx-auto px-4 text-center mt-10">
+            
+            <div class="mb-6 flex justify-center">
+                <span class="px-3 py-1 rounded-full border border-white/10 bg-white/5 text-vercel-gray text-xs font-mono flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
+                    Arquitectura de Base de Datos
+                </span>
+            </div>
+            
+            <h1 class="text-6xl md:text-8xl font-bold mb-6 tracking-tighter gradient-text-subtle leading-tight">
+                MySQL <span class="text-vercel-gray font-light">vs</span> MariaDB
+            </h1>
+            
+            <p class="text-lg md:text-xl text-vercel-gray max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Descubre las diferencias arquitectónicas, métricas de rendimiento y la evolución histórica de los motores de bases de datos relacionales líderes en la industria.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="#comparacion" class="btn-primary px-8 py-3 rounded-md font-medium w-full sm:w-auto text-center">
+                    Explorar Diferencias
+                </a>
+                <a href="#playground" class="btn-secondary px-8 py-3 rounded-md font-medium w-full sm:w-auto text-center flex items-center justify-center gap-2">
+                    <i class="fas fa-terminal text-xs"></i> Probar Consultas
+                </a>
+            </div>
+
+            <div class="mt-24 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-3xl font-semibold text-white">1995</div>
+                    <div class="text-sm text-vercel-gray mt-1 font-mono">Lanzamiento MySQL</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-white">2009</div>
+                    <div class="text-sm text-vercel-gray mt-1 font-mono">Fork de MariaDB</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-white">100%</div>
+                    <div class="text-sm text-vercel-gray mt-1 font-mono">Open Source (GPL)</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-semibold text-white">ACID</div>
+                    <div class="text-sm text-vercel-gray mt-1 font-mono">Cumplimiento</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="historia" class="py-24 relative border-t border-white/5 fade-up">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">La Evolución</h2>
+                <p class="text-vercel-gray">De un proyecto único a dos gigantes de la industria.</p>
+            </div>
+
+            <div class="relative border-l border-white/20 ml-4 md:ml-1/2 space-y-12">
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-black"></div>
+                    <span class="text-sm font-mono text-vercel-gray mb-1 block">1995</span>
+                    <h3 class="text-xl font-semibold text-white mb-2">El Nacimiento de MySQL</h3>
+                    <p class="text-vercel-gray text-sm leading-relaxed">Michael "Monty" Widenius y David Axmark crean MySQL en Suecia. Nombrado en honor a la hija de Monty, "My". Rápidamente se convierte en el estándar de facto para aplicaciones web junto con PHP y Apache (El stack LAMP).</p>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-white/50 ring-4 ring-black"></div>
+                    <span class="text-sm font-mono text-vercel-gray mb-1 block">2008</span>
+                    <h3 class="text-xl font-semibold text-white mb-2">Adquisición por Sun Microsystems</h3>
+                    <p class="text-vercel-gray text-sm leading-relaxed">Sun Microsystems adquiere MySQL AB por aproximadamente 1.000 millones de dólares. La comunidad Open Source comienza a preocuparse por el futuro comercial del motor.</p>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-500 ring-4 ring-black"></div>
+                    <span class="text-sm font-mono text-vercel-gray mb-1 block">2009 - 2010</span>
+                    <h3 class="text-xl font-semibold text-white mb-2">Oracle y el Fork de MariaDB</h3>
+                    <p class="text-vercel-gray text-sm leading-relaxed">Oracle compra Sun Microsystems, obteniendo el control total de MySQL. Ante el temor de que MySQL se volviera cerrado, Monty Widenius abandona la empresa y crea <strong class="text-white font-medium">MariaDB</strong> (el nombre de su segunda hija), asegurando que siempre será 100% de código abierto y compatible (drop-in replacement).</p>
+                </div>
+                <div class="relative pl-8">
+                    <div class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-white ring-4 ring-black"></div>
+                    <span class="text-sm font-mono text-vercel-gray mb-1 block">Actualidad</span>
+                    <h3 class="text-xl font-semibold text-white mb-2">Caminos Divergentes</h3>
+                    <p class="text-vercel-gray text-sm leading-relaxed">Aunque siguen compartiendo mucha sintaxis, MariaDB ha innovado con motores como ColumnStore y mejor rendimiento en consultas, mientras que MySQL 8.0 se centró en robustez empresarial, JSON nativo y Window Functions bajo el ala de Oracle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="comparacion" class="py-24 relative border-t border-white/5 bg-[#050505] fade-up">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Análisis Comparativo</h2>
+                <p class="text-vercel-gray">Evalúa qué motor se adapta mejor a tu infraestructura y necesidades.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6 mb-16">
+                <div class="card-clean p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-500 text-xl">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">MySQL 8.x</h3>
+                                <p class="text-sm text-vercel-gray">El estándar Corporativo (Oracle)</p>
+                            </div>
+                        </div>
+                        <p class="text-vercel-gray text-sm leading-relaxed mb-6">
+                            Ideal para empresas que buscan estabilidad extrema, soporte oficial comercial, y que dependen de herramientas nativas del ecosistema como MySQL Workbench.
+                        </p>
+                        <ul class="space-y-3 text-sm text-vercel-gray mb-8">
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-white text-xs"></i><span>Mayor cuota de mercado mundial.</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-white text-xs"></i><span>Soporte superior para operaciones JSON espaciales.</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-times text-vercel-gray text-xs"></i><span>Thread Pooling solo en versión de pago.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card-clean p-8 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-12 h-12 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white text-xl">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold">MariaDB 11.x</h3>
+                                <p class="text-sm text-vercel-gray">El Innovador Open Source</p>
+                            </div>
+                        </div>
+                        <p class="text-vercel-gray text-sm leading-relaxed mb-6">
+                            La opción preferida por distribuciones Linux y la nube. Destaca por su velocidad en consultas complejas, clustering nativo y filosofía verdaderamente abierta.
+                        </p>
+                        <ul class="space-y-3 text-sm text-vercel-gray mb-8">
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-white text-xs"></i><span>100% Gratuito y de Código Abierto (GPL v2).</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-white text-xs"></i><span>Thread Pooling incluido por defecto.</span></li>
+                            <li class="flex items-center gap-3"><i class="fas fa-check text-white text-xs"></i><span>Más motores de almacenamiento disponibles.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-16 text-center">
+                
+            </div>
+
+            <div class="overflow-x-auto no-scrollbar card-clean">
+                <table class="w-full text-left text-sm whitespace-nowrap">
+                    <thead class="bg-white/5 border-b border-white/10 text-vercel-gray">
+                        <tr>
+                            <th class="p-4 font-medium w-1/3">Característica Técnica</th>
+                            <th class="p-4 font-medium w-1/3 border-l border-white/10 text-white">MySQL</th>
+                            <th class="p-4 font-medium w-1/3 border-l border-white/10 text-white">MariaDB</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/10 text-vercel-gray">
+                        <tr>
+                            <td class="p-4">Licencia Principal</td>
+                            <td class="p-4 border-l border-white/10">GPL / Comercial Privativa</td>
+                            <td class="p-4 border-l border-white/10">GPL v2 (Estrictamente Open Source)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Motor Principal</td>
+                            <td class="p-4 border-l border-white/10">InnoDB</td>
+                            <td class="p-4 border-l border-white/10">XtraDB / InnoDB (optimizado)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Optimizador de Consultas</td>
+                            <td class="p-4 border-l border-white/10">Estándar</td>
+                            <td class="p-4 border-l border-white/10 text-white">Avanzado (Eliminación de tablas, estadisticas independientes)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Clustering / Alta Disponibilidad</td>
+                            <td class="p-4 border-l border-white/10">MySQL Group Replication</td>
+                            <td class="p-4 border-l border-white/10 text-white">Galera Cluster (Integración Nativa)</td>
+                        </tr>
+                        <tr>
+                            <td class="p-4">Compatibilidad (Drop-in)</td>
+                            <td class="p-4 border-l border-white/10">-</td>
+                            <td class="p-4 border-l border-white/10">Alta con MySQL (hasta versiones 5.7)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="motores" class="py-24 relative border-t border-white/5 fade-up">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Motores de Almacenamiento</h2>
+                <p class="text-vercel-gray">El verdadero poder bajo el capó. MariaDB ofrece mayor flexibilidad.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card-clean p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">InnoDB / XtraDB</h3>
+                    <p class="text-sm text-vercel-gray mb-4">El motor por defecto. Soporta transacciones ACID, bloqueos a nivel de fila y claves foráneas.</p>
+                    <div class="text-xs font-mono text-white bg-white/10 inline-block px-2 py-1 rounded">Uso: OLTP, Apps Generales</div>
+                </div>
+
+                <div class="card-clean p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">Aria <span class="text-xs text-vercel-gray font-normal">(Solo MariaDB)</span></h3>
+                    <p class="text-sm text-vercel-gray mb-4">La evolución de MyISAM. A prueba de fallos (crash-safe) para tablas temporales y consultas rápidas de lectura.</p>
+                    <div class="text-xs font-mono text-white bg-white/10 inline-block px-2 py-1 rounded">Uso: Sistemas de Lectura Intensiva</div>
+                </div>
+
+                <div class="card-clean p-6">
+                    <h3 class="text-lg font-semibold text-white mb-2">ColumnStore <span class="text-xs text-vercel-gray font-normal">(Solo MariaDB)</span></h3>
+                    <p class="text-sm text-vercel-gray mb-4">Almacena datos por columnas en lugar de filas. Escala masivamente para procesar petabytes de datos rápidamente.</p>
+                    <div class="text-xs font-mono text-white bg-white/10 inline-block px-2 py-1 rounded">Uso: Data Warehousing, OLAP</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="playground" class="py-24 relative border-t border-white/5 fade-up">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Playground Interactivo</h2>
+                <p class="text-vercel-gray">Visualiza la sintaxis SQL compatible. (Simulador visual)</p>
+            </div>
+            
+            <div class="card-clean p-1">
+                <div class="flex flex-col md:flex-row">
+                    <div class="md:w-64 p-6 border-b md:border-b-0 md:border-r border-white/10 bg-[#0a0a0a] rounded-tl-xl rounded-bl-xl">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-xs font-semibold text-vercel-gray mb-2 uppercase tracking-wider">Tabla Simulada</label>
+                                <select class="w-full bg-[#111] border border-white/10 rounded p-2.5 text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer appearance-none">
+                                    <option>usuarios_db</option>
+                                    <option>transacciones</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-vercel-gray mb-2 uppercase tracking-wider">Operación</label>
+                                <select class="w-full bg-[#111] border border-white/10 rounded p-2.5 text-sm text-white focus:border-white focus:outline-none transition-colors cursor-pointer appearance-none">
+                                    <option>Búsqueda Compleja (SELECT)</option>
+                                    <option>Creación Estructura (DDL)</option>
+                                </select>
+                            </div>
+                            <button onclick="ejecutarSimulacion()" id="btnEjecutar" class="w-full btn-primary py-2.5 rounded text-sm font-medium mt-4 flex justify-center items-center gap-2">
+                                <i class="fas fa-play text-xs"></i> Ejecutar
+                            </button>
+                            <p id="msjEjecucion" class="text-xs text-green-400 hidden mt-2 text-center">¡Consulta ejecutada con éxito (0.002s)!</p>
+                        </div>
+                    </div>
+
+                    <div class="flex-1 bg-vercel-black rounded-tr-xl rounded-br-xl flex flex-col">
+                        <div class="bg-[#111] px-4 pt-3 flex gap-6 border-b border-white/10 text-sm font-mono">
+                            <div class="code-tab active" onclick="switchTab('query')">query.sql</div>
+                            <div class="code-tab" onclick="switchTab('schema')">schema.sql</div>
+                            <div class="code-tab" onclick="switchTab('config')">my.cnf</div>
+                        </div>
+                        
+                        <div class="relative flex-1 p-6 overflow-auto">
+                            <button class="absolute top-4 right-4 text-vercel-gray hover:text-white transition-colors bg-[#1a1a1a] p-2 rounded border border-white/10" onclick="alert('Código copiado al portapapeles.')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+
+                            <div id="tab-query" class="code-content active">
+<pre class="m-0 text-sm"><code class="language-sql">-- Consulta optimizada para MariaDB y MySQL
+-- Utilizando JSON path y Common Table Expressions (CTE)
+
+WITH UsuariosActivos AS (
+    SELECT id, email, perfil
+    FROM usuarios_db 
+    WHERE estado = 'ACTIVO'
+)
+SELECT 
+    id, 
+    email, 
+    perfil->>"$.rol" as rol_usuario,
+    perfil->>"$.departamento" as depto
+FROM UsuariosActivos
+WHERE perfil->>"$.rol" = 'ADMIN'
+ORDER BY creado_en DESC
+LIMIT 10;</code></pre>
+                            </div>
+
+                            <div id="tab-schema" class="code-content">
+<pre class="m-0 text-sm"><code class="language-sql">-- Creación de tabla optimizada para motor InnoDB
+CREATE TABLE usuarios_db (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    email VARCHAR(255) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    estado ENUM('ACTIVO', 'INACTIVO', 'BANEADO') DEFAULT 'ACTIVO',
+    perfil JSON,
+    creado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    actualizado_en TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    
+    -- Índices para mejorar el rendimiento de lectura
+    INDEX idx_estado_creacion (estado, creado_en),
+    INDEX idx_email (email)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;</code></pre>
+                            </div>
+
+                            <div id="tab-config" class="code-content">
+<pre class="m-0 text-sm"><code class="language-sql"># Configuración básica recomendada (my.cnf / mariadb.cnf)
+
+[mysqld]
+# Optimización de Memoria (InnoDB)
+innodb_buffer_pool_size = 4G # 70-80% de la RAM total
+innodb_log_file_size = 1G
+innodb_flush_log_at_trx_commit = 2
+
+# Conexiones
+max_connections = 500
+thread_handling = pool-of-threads # Nativo en MariaDB
+
+# Optimizaciones de Red
+max_allowed_packet = 64M
+wait_timeout = 600</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-12 mt-24 bg-[#050505]">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center text-sm text-vercel-gray">
+            <div class="flex items-center gap-2 mb-4 md:mb-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-white"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                <span>Submodulo 1 - 2026. Diseñado para educación.</span>
+            </div>
+            <div class="flex gap-6">
+                <a href="https://mariadb.org/documentation/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Docs MariaDB</a>
+                <a href="https://dev.mysql.com/doc/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Docs MySQL</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
